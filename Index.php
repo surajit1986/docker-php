@@ -1,16 +1,29 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">    
-    <meta name="description" content="Displaying Courses">    
+    <meta name="description" content="Displaying list of courses">    
     <link href="./lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Courses</title>
+    <title>List of Courses</title>
 </head>
 <body>
-
+<?php
+   $host_name = '172.17.0.3';
+   $user = 'root';
+   $password = 'mysql@123';
+   $database='appdb';
+   $connection = new mysqli($host_name, $user, $password,$database);
+   
+   if($connection) {
+    $statement = " SELECT CourseID,CourseName,Rating FROM Course ";
+    $records = $connection->query($statement);
+    $connection->close();
+   }
+   
+   ?>
     <div class="container-sm">
 
-      <h1><?php echo "List of Courses" ?></h1>
-      <p class="lead">This is a list of Courses</p>
+      <h1>Courses</h1>
+      <p class="lead">This is a list Courses</p>
     
 
     <table class="table table-striped table-bordered">
@@ -21,23 +34,20 @@
             <th class="th-sm" scope="col">Rating</th>            
           </tr>
         </thead>
+        <?php             
+                while($data=$records->fetch_assoc())
+                {
+            ?>
         <tbody>
           <tr>
-            <th scope="row">1</th>
-            <td>Docker and Kubernetes</td>
-            <td>4.5</td>            
-          </tr>
-          <tr>
-            <th scope="row">2</th>
-            <td>AWS Solutions Architect Associate</td>
-            <td>4.6</td>            
-          </tr>
-          <tr>
-            <th scope="row">3</th>
-            <td>AZ-104 Azure Administrator</td>
-            <td>4.7</td>            
+            <th scope="row"><?php echo $data['CourseID'];?></th>
+            <td><?php echo $data['CourseName'];?></td>
+            <td><?php echo $data['Rating'];?></td>            
           </tr>          
-        </tbody>        
+        </tbody>
+        <?php
+                }
+            ?>
       </table>
     </div>
 </body>

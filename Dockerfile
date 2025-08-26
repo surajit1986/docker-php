@@ -13,3 +13,5 @@ COPY . /var/www/html
 
 # Copy only the virtual host config
 COPY my-apache-config.conf /etc/apache2/sites-available/000-default.conf
+
+RUN docker-php-ext-install mysqli
